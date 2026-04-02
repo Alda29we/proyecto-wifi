@@ -1,0 +1,120 @@
+{
+  "project_name": "WiFi Audit Lab",
+  "theme": "dark",
+  "archetype": "Archetype 7 (Electric & Neon) blended with Archetype 4 (Swiss & High-Contrast)",
+  "design_philosophy": "A high-end, cyberpunk-inspired control room. We reject flat 'SaaS' looks. This is a technical instrument. We rely on deep void backgrounds (#0A0F1C) layered with sharp, 1px borders and high-contrast electric neon accents to simulate a real-world SOC/pentesting environment. Information density is high, but visual noise is kept low through extreme structural rigor.",
+  "color_palette": {
+    "background_base": "#0A0F1C",
+    "surface_elevated": "#131A2A",
+    "surface_highlight": "#1A243D",
+    "border_subtle": "#1C263A",
+    "border_active": "#00D4FF",
+    "primary": "#00D4FF",
+    "secondary": "#7B61FF",
+    "safe": "#2ECC71",
+    "warning": "#FFA500",
+    "critical": "#FF4D4D",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#9CA3AF",
+    "text_muted": "#6B7280"
+  },
+  "typography": {
+    "font_families": {
+      "heading": "JetBrains Mono",
+      "body": "Inter",
+      "data_points": "JetBrains Mono"
+    },
+    "hierarchy": {
+      "h1_hero": "text-4xl sm:text-5xl font-bold tracking-tighter text-white",
+      "h2_section": "text-2xl sm:text-3xl font-bold tracking-tight text-white",
+      "h3_card": "text-lg sm:text-xl font-medium tracking-tight text-white",
+      "body": "text-sm sm:text-base font-normal leading-relaxed text-gray-300",
+      "labels_overlines": "text-xs font-bold uppercase tracking-[0.2em] text-gray-500",
+      "data_values": "text-2xl sm:text-4xl font-black tracking-tight text-white"
+    },
+    "rules": [
+      "Headings strictly use JetBrains Mono for a terminal/technical edge.",
+      "Body text uses Inter (as per user request) but only for paragraphs and UI controls.",
+      "Never center-align data or UI blocks. Strict left-alignment for scannability.",
+      "Use intense weight contrasts: e.g., 'font-black' for data metrics, 'font-normal' for labels."
+    ]
+  },
+  "layout_and_spacing": {
+    "system": "The Control Room Grid",
+    "spacing_scale": "Dense. Use p-4 to p-6 for widgets.",
+    "border_radius": "Sharp. Use rounded-none or max rounded-sm to maintain technical rigidity.",
+    "grid_structure": {
+      "sidebar": "w-64 fixed h-screen border-r border-[#1C263A] bg-[#0A0F1C]",
+      "main_content": "ml-64 p-6 min-h-screen grid grid-cols-1 md:grid-cols-12 gap-6"
+    },
+    "surface_treatment": "Grid Borders. Elements do not float loosely. They are anchored in a solid grid using 1px borders (#1C263A). No drop-shadows on cards; use border illumination on hover instead."
+  },
+  "component_guidelines": {
+    "buttons": {
+      "primary": "bg-transparent border border-[#00D4FF] text-[#00D4FF] hover:bg-[#00D4FF]/10 transition-colors uppercase tracking-widest text-xs font-bold px-4 py-2",
+      "danger": "bg-transparent border border-[#FF4D4D] text-[#FF4D4D] hover:bg-[#FF4D4D]/10 transition-colors uppercase tracking-widest text-xs font-bold px-4 py-2",
+      "ghost": "text-gray-400 hover:text-white hover:bg-white/5 px-4 py-2 transition-colors"
+    },
+    "cards_widgets": {
+      "style": "bg-[#131A2A] border border-[#1C263A] rounded-sm p-5",
+      "hover_state": "hover:border-[#7B61FF]/50 transition-colors duration-300"
+    },
+    "tables": {
+      "header": "text-xs uppercase tracking-wider text-gray-500 border-b border-[#1C263A] pb-3",
+      "row": "border-b border-[#1C263A]/50 hover:bg-white/5 transition-colors text-sm",
+      "cell_padding": "py-3 px-4"
+    },
+    "badges": {
+      "critical": "bg-[#FF4D4D]/10 border border-[#FF4D4D]/30 text-[#FF4D4D] px-2 py-1 text-xs font-bold",
+      "warning": "bg-[#FFA500]/10 border border-[#FFA500]/30 text-[#FFA500] px-2 py-1 text-xs font-bold",
+      "safe": "bg-[#2ECC71]/10 border border-[#2ECC71]/30 text-[#2ECC71] px-2 py-1 text-xs font-bold"
+    }
+  },
+  "views_and_features": {
+    "main_dashboard": {
+      "layout": "Bento Grid: Security Score (col-span-4), Network Status (col-span-8), Vulns/Traffic (col-span-6 each).",
+      "security_score": "Large SVG circular indicator. Thick neon stroke (#00D4FF dropping to #FF4D4D based on score). Inner glow filter applied to the SVG path.",
+      "charts": "Recharts. Area charts for traffic with 'url(#colorTraffic)' gradient dropping from #00D4FF to transparent. Remove chart grids or use very faint dashed lines (#1C263A)."
+    },
+    "networks_panel": {
+      "style": "High-density data table. Risk indicators must use bright glowing dots (w-2 h-2 rounded-full) matching the severity colors next to the SSID."
+    },
+    "network_map": {
+      "library": "react-force-graph-2d or react-force-graph-3d",
+      "style": "Canvas background transparent. Nodes colored by risk level (green, orange, red). Links between nodes are thin white/gray lines with 0.2 opacity. Use custom node drawing to make them look like glowing technical markers, not standard circles."
+    },
+    "vulnerability_panel": {
+      "style": "List of cards. Each card has a strict left border (border-l-4) indicating severity (Red for critical). Title in JetBrains Mono, description in Inter. Include a 'Recommendation' block with subtle #131A2A background and monospace text."
+    },
+    "traffic_analysis": {
+      "style": "Real-time scrolling timeline. Use a stacked area chart for Protocol distribution (DNS, HTTP). Keep colors desaturated until a spike occurs, then blast it with #FF4D4D."
+    },
+    "lab_mode": {
+      "style": "When activated, inject a global CSS class '.lab-mode-active'. Change primary accents to #FFA500 (Warning) or #FF4D4D (Critical). Add a very subtle repeating-linear-gradient scanline overlay fixed to the screen. Modals should have a solid #0A0F1C background with a glowing red border."
+    }
+  },
+  "motion_and_interaction": {
+    "hover": "All interactive elements must respond instantly. Hovering on rows/cards subtly raises background lightness and border color.",
+    "transitions": "Use 'transition-all duration-200 ease-out'. Avoid bouncy animations; keep it sharp and military.",
+    "page_load": "Framer Motion staggered fade-in for dashboard widgets. 'y: 10, opacity: 0' to 'y: 0, opacity: 1' with 0.1s stagger."
+  },
+  "asset_urls": {
+    "abstract_backgrounds": [
+      {
+        "url": "https://images.pexels.com/photos/18337643/pexels-photo-18337643.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Dynamic abstract neon lights and geometric shapes",
+        "usage": "Use as a highly darkened background overlay (opacity-10, mix-blend-screen) in the 'Lab Mode' or behind the Security Score circle to add texture."
+      },
+      {
+        "url": "https://images.pexels.com/photos/7562085/pexels-photo-7562085.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Close-up touching a circuit board with neon lighting",
+        "usage": "Use as the cover image for the exported PDF Report preview, with a heavy black gradient overlay."
+      }
+    ]
+  },
+  "technical_requirements": {
+    "icons": "lucide-react (Standard clean lines fit the UI well).",
+    "charts": "recharts (for Area, Bar, and Line graphs).",
+    "testing": "All interactive elements MUST include a data-testid attribute formatted as 'kebab-case-role' (e.g., data-testid='lab-mode-toggle')."
+  }
+}
